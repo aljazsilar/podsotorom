@@ -1,6 +1,8 @@
 ---
 import { getEntry } from 'astro:content';
 import { gmailComposeUrl } from '../lib/links';
+import GmailIcon from './icons/GmailIcon.astro';
+import InstagramIcon from './icons/InstagramIcon.astro';
 
 const settingsEntry = await getEntry('settings', 'site');
 const site = settingsEntry!.data;
@@ -20,8 +22,18 @@ const year = new Date().getFullYear();
       <ul>
         <li><a href={`tel:${site.contact.aljaz_phone.replace(/\s+/g, '')}`}>{site.contact.aljaz_name}: {site.contact.aljaz_phone}</a></li>
         <li><a href={`tel:${site.contact.tina_phone.replace(/\s+/g, '')}`}>{site.contact.tina_name}: {site.contact.tina_phone}</a></li>
-        <li><a href={gmailComposeUrl(site.contact.email)} target="_blank" rel="noopener noreferrer">{site.contact.email}</a></li>
-        <li><a href={site.contact.instagram_url} target="_blank" rel="noopener noreferrer">{site.contact.instagram_handle}</a></li>
+        <li>
+          <a class="footer-icon-link" href={gmailComposeUrl(site.contact.email)} target="_blank" rel="noopener noreferrer">
+            <GmailIcon size={18} />
+            {site.contact.email}
+          </a>
+        </li>
+        <li>
+          <a class="footer-icon-link" href={site.contact.instagram_url} target="_blank" rel="noopener noreferrer">
+            <InstagramIcon size={18} />
+            {site.contact.instagram_handle}
+          </a>
+        </li>
       </ul>
     </div>
 
@@ -83,6 +95,12 @@ const year = new Date().getFullYear();
   .footer-col a {
     color: #aac3da;
     font-size: 0.95rem;
+  }
+
+  .footer-icon-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
 
   .footer-col a:hover {

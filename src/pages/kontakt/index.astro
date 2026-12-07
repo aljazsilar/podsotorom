@@ -2,6 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import { getEntry } from 'astro:content';
 import { gmailComposeUrl } from '../../lib/links';
+import GmailIcon from '../../components/icons/GmailIcon.astro';
+import InstagramIcon from '../../components/icons/InstagramIcon.astro';
 
 const settingsEntry = await getEntry('settings', 'site');
 const site = settingsEntry!.data;
@@ -31,13 +33,13 @@ const site = settingsEntry!.data;
       </a>
 
       <a class="contact-card card" href={gmailComposeUrl(site.contact.email)} target="_blank" rel="noopener noreferrer">
-        <span class="contact-card__icon" aria-hidden="true">✉️</span>
+        <span class="contact-card__icon contact-card__icon--logo"><GmailIcon size={32} /></span>
         <h3>E-pošta</h3>
         <p>{site.contact.email}</p>
       </a>
 
       <a class="contact-card card" href={site.contact.instagram_url} target="_blank" rel="noopener noreferrer">
-        <span class="contact-card__icon" aria-hidden="true">📷</span>
+        <span class="contact-card__icon contact-card__icon--logo"><InstagramIcon size={32} /></span>
         <h3>Instagram</h3>
         <p>{site.contact.instagram_handle}</p>
       </a>
@@ -68,6 +70,13 @@ const site = settingsEntry!.data;
   .contact-card__icon {
     font-size: 1.8rem;
     margin-bottom: 10px;
+  }
+
+  .contact-card__icon--logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
   }
 
   .contact-card h3 {
