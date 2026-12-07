@@ -1,0 +1,109 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Gallery from '../../../components/Gallery.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { gmailComposeUrl } from '../../../lib/links';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products');
+  return products.map((product) => ({
+    params: { slug: product.data.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const { name, description, images, price_note } = product.data;
+
+const settingsEntry = await getEntry('settings', 'site');
+const site = settingsEntry!.data;
+---
+
+<Layout title={name} description={`${name} — najem dodatne opreme. ${description}`}>
+  <section class="section page-hero">
+    <div class="container">
+      <a href="/ponudba/" class="back-link">← Nazaj na ponudbo</a>
+      <span class="eyebrow">Dodatna oprema</span>
+      <h1 class="section-title">{name}</h1>
+      <p class="section-lead">{description}</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <Gallery images={images} alt={name} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-grid">
+      {price_note && (
+        <div class="detail-info card">
+          <h2>Cena</h2>
+          <p>{price_note}</p>
+        </div>
+      )}
+
+      <div class="detail-cta card">
+        <h2>Povprašajte</h2>
+        <p>Pokličite ali pišite za ponudbo glede na trajanje najema.</p>
+        <div class="detail-cta__actions">
+          <a href={`tel:${site.contact.aljaz_phone.replace(/\s+/g, '')}`} class="btn btn--primary btn--block">Pokliči: {site.contact.aljaz_name}</a>
+          <a href={`tel:${site.contact.tina_phone.replace(/\s+/g, '')}`} class="btn btn--outline btn--block">Pokliči: {site.contact.tina_name}</a>
+          <a href={gmailComposeUrl(site.contact.email)} target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--block">{site.contact.email}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding-bottom: 0;
+  }
+
+  .back-link {
+    display: block;
+    width: fit-content;
+    margin-bottom: 16px;
+    color: var(--color-text-light);
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+  }
+
+  .back-link:hover {
+    color: var(--color-accent);
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .detail-info,
+  .detail-cta {
+    padding: 28px 30px;
+  }
+
+  .detail-info p {
+    color: var(--color-text-light);
+  }
+
+  .detail-cta p {
+    color: var(--color-text-light);
+  }
+
+  .detail-cta__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 760px) {
+    .detail-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

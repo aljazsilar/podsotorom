@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import OfferCard from '../../components/OfferCard.astro';
+import { getCollection } from 'astro:content';
+
+const tents = (await getCollection('tents')).sort((a, b) => a.data.order - b.data.order);
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title="Šotori in grelci" description="Najem šotorov 4×4 m, 6×3 m in 8×4 m ter plinskih grelnikov, z dostavo in montažo.">
+  <section class="section page-hero">
+    <div class="container">
+      <span class="eyebrow">Ponudba</span>
+      <h1 class="section-title">Šotori in grelci</h1>
+      <p class="section-lead">Tri velikosti šotorov za dogodke vseh velikosti, po želji dopolnjeno s plinskim grelnikom.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="section-title">Šotori</h2>
+      <div class="grid grid--3 offer-grid">
+        {tents.map((tent) => (
+          <OfferCard
+            href={`/sotori/${tent.data.slug}/`}
+            image={tent.data.images[0]}
+            name={tent.data.name}
+            subtitle={`${tent.data.size_label} šotor · ${tent.data.dimensions}`}
+            description={tent.data.description}
+            capacityIntro={tent.data.capacity_intro}
+            capacityOptions={tent.data.capacity_options}
+            priceDay={tent.data.price_day}
+            priceWeekend={tent.data.price_weekend}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Dodatna oprema</h2>
+      <div class="grid grid--3 offer-grid">
+        {products.map((product) => (
+          <OfferCard
+            href={`/izdelki/${product.data.slug}/`}
+            image={product.data.images[0]}
+            name={product.data.name}
+            subtitle="Dodatna oprema"
+            description={product.data.description}
+            priceNote={product.data.price_note}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding-bottom: 0;
+  }
+
+  .offer-grid {
+    margin-top: 28px;
+  }
+
+  @media (max-width: 640px) {
+    .offer-grid {
+      margin-top: 20px;
+    }
+  }
+</style>

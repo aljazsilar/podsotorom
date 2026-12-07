@@ -1,0 +1,290 @@
+---
+import Layout from '../layouts/Layout.astro';
+import OfferCard from '../components/OfferCard.astro';
+import { getCollection, getEntry } from 'astro:content';
+
+const settingsEntry = await getEntry('settings', 'site');
+const site = settingsEntry!.data;
+
+const tents = (await getCollection('tents')).sort((a, b) => a.data.order - b.data.order);
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+
+const heroImage = tents[0]?.data.images[0] ?? '/images/tents/sotor-4x4/01.jpg';
+---
+
+<Layout title="Najem šotorov z dostavo in montažo">
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow eyebrow--hero">Najem šotorov za vaš dogodek</span>
+        <h1>{site.hero_title}</h1>
+        <p class="hero__subtitle">{site.hero_subtitle}</p>
+        <div class="hero__actions">
+          <a href="/ponudba/" class="btn btn--primary">Poglej šotore</a>
+          <a href={`tel:${site.contact.aljaz_phone.replace(/\s+/g, '')}`} class="btn btn--outline">Pokliči: {site.contact.aljaz_phone}</a>
+        </div>
+      </div>
+      <div class="hero__brand">
+        <img src="/images/brand/logo-tagline.png" alt="Podsotorom — prostor za vaše najlepše trenutke" width="1100" height="550" />
+      </div>
+    </div>
+  </section>
+
+  <section class="hero-photo">
+    <div class="container">
+      <img src={heroImage} alt="Postavljen šotor za najem" width="1600" height="900" loading="eager" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container intro">
+      <div>
+        <span class="eyebrow">Kdo smo</span>
+        <p>{site.intro_text}</p>
+        <p>{site.intro_text_2}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <span class="eyebrow">{site.services_title}</span>
+      <h2 class="section-title">Vse, kar je potrebno za brezskrben dogodek</h2>
+      <ul class="services-grid">
+        {site.services.map((service) => (
+          <li class="services-grid__item">
+            <span class="services-grid__icon" aria-hidden="true">✓</span>
+            <span>{service}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="ponudba">
+    <div class="container">
+      <span class="eyebrow">Naša ponudba</span>
+      <h2 class="section-title">Šotori in grelci</h2>
+      <p class="section-lead">Izberite velikost šotora glede na število gostov, po potrebi dodajte plinski grelnik za hladnejše večere.</p>
+
+      <div class="grid grid--3 offer-grid">
+        {tents.map((tent) => (
+          <OfferCard
+            href={`/sotori/${tent.data.slug}/`}
+            image={tent.data.images[0]}
+            name={tent.data.name}
+            subtitle={`${tent.data.size_label} šotor · ${tent.data.dimensions}`}
+            description={tent.data.description}
+            capacityIntro={tent.data.capacity_intro}
+            capacityOptions={tent.data.capacity_options}
+            priceDay={tent.data.price_day}
+            priceWeekend={tent.data.price_weekend}
+          />
+        ))}
+        {products.map((product) => (
+          <OfferCard
+            href={`/izdelki/${product.data.slug}/`}
+            image={product.data.images[0]}
+            name={product.data.name}
+            subtitle="Dodatna oprema"
+            description={product.data.description}
+            priceNote={product.data.price_note}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <span class="eyebrow">{site.process_title}</span>
+      <h2 class="section-title">Preprosto, v šestih korakih</h2>
+      <ol class="process-grid">
+        {site.process_steps.map((step, i) => (
+          <li class="process-grid__item">
+            <span class="process-grid__number">{i + 1}</span>
+            <p>{step}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container cta-banner__inner">
+      <h2>{site.closing_tagline}</h2>
+      <div class="hero__actions">
+        <a href={`tel:${site.contact.aljaz_phone.replace(/\s+/g, '')}`} class="btn btn--primary">Pokliči: {site.contact.aljaz_name}</a>
+        <a href={`tel:${site.contact.tina_phone.replace(/\s+/g, '')}`} class="btn btn--outline">Pokliči: {site.contact.tina_name}</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    background: linear-gradient(180deg, #ffffff, var(--color-bg));
+    padding: 72px 0 56px;
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .eyebrow--hero {
+    color: var(--color-accent-dark);
+  }
+
+  .hero h1 {
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    color: var(--color-navy);
+  }
+
+  .hero__subtitle {
+    font-size: 1.15rem;
+    color: var(--color-text-light);
+    max-width: 480px;
+  }
+
+  .hero__brand img {
+    width: 100%;
+    height: auto;
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  .hero-photo {
+    background: var(--color-bg);
+    padding-bottom: 64px;
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .intro p {
+    font-size: 1.05rem;
+    color: var(--color-text-light);
+    max-width: 760px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .services-grid__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+
+  .services-grid__icon {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .offer-grid {
+    margin-top: 32px;
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+    counter-reset: step;
+  }
+
+  .process-grid__item {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 24px 22px;
+  }
+
+  .process-grid__number {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .process-grid__item p {
+    margin: 0;
+    color: var(--color-text-light);
+  }
+
+  .cta-banner {
+    background: var(--color-navy);
+    color: #fff;
+    padding: 64px 0;
+    text-align: center;
+  }
+
+  .cta-banner h2 {
+    color: #fff;
+    max-width: 700px;
+    margin: 0 auto 8px;
+  }
+
+  .cta-banner .hero__actions {
+    justify-content: center;
+  }
+
+  @media (max-width: 860px) {
+    .services-grid,
+    .process-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero__inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .hero__subtitle {
+      max-width: none;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero__actions {
+      justify-content: center;
+    }
+    .hero__brand {
+      order: -1;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+  }
+</style>

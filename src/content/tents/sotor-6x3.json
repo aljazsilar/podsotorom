@@ -1,0 +1,22 @@
+{
+  "name": "Šotor 6×3 m",
+  "slug": "sotor-6x3",
+  "size_label": "srednji",
+  "dimensions": "6 × 3 m",
+  "price_day": 130,
+  "price_weekend": 170,
+  "capacity_intro": "V šotoru dimenzije 6 × 3 m je prostora za približno:",
+  "capacity_options": [
+    "25 stoječih oseb",
+    "24 sedečih oseb (3 gasilske klopi dolžine 2 m)",
+    "22 stolov v vrstah",
+    "12 stolov (2 okrogli mizi s premerom 1,5 m in po 6 stolov)"
+  ],
+  "description": "V šotor lahko postavite klopi, mize, oder ali plesišče. Odlična izbira za rojstnodnevne zabave, piknike, družinska praznovanja in druge srednje velike dogodke.",
+  "images": [
+    "/images/tents/sotor-6x3/01.jpg",
+    "/images/tents/sotor-6x3/02.jpg",
+    "/images/tents/sotor-6x3/03.jpg"
+  ],
+  "order": 2
+}

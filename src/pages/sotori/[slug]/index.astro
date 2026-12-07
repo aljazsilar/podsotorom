@@ -1,0 +1,194 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Gallery from '../../../components/Gallery.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { gmailComposeUrl } from '../../../lib/links';
+
+export async function getStaticPaths() {
+  const tents = await getCollection('tents');
+  return tents.map((tent) => ({
+    params: { slug: tent.data.slug },
+    props: { tent },
+  }));
+}
+
+const { tent } = Astro.props;
+const { name, size_label, dimensions, description, images, price_day, price_weekend, capacity_intro, capacity_options } = tent.data;
+
+const settingsEntry = await getEntry('settings', 'site');
+const site = settingsEntry!.data;
+---
+
+<Layout title={name} description={`${name} (${dimensions}) — najem z dostavo in montažo. ${description}`}>
+  <section class="section page-hero">
+    <div class="container">
+      <a href="/ponudba/" class="back-link">← Nazaj na ponudbo</a>
+      <span class="eyebrow">{size_label} šotor</span>
+      <h1 class="section-title">{name}</h1>
+      <p class="section-lead">{description}</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <Gallery images={images} alt={name} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-grid">
+      <div class="detail-info card">
+        <h2>Podrobnosti</h2>
+        <dl>
+          <div>
+            <dt>Dimenzije</dt>
+            <dd>{dimensions}</dd>
+          </div>
+          <div>
+            <dt>Cena na dan</dt>
+            <dd>{price_day} €</dd>
+          </div>
+          <div>
+            <dt>Cena za vikend</dt>
+            <dd>{price_weekend} €</dd>
+          </div>
+        </dl>
+
+        {capacity_options && capacity_options.length > 0 && (
+          <div class="detail-capacity">
+            <h3>Kapaciteta</h3>
+            {capacity_intro && <p>{capacity_intro}</p>}
+            <ul class="detail-capacity__list">
+              {capacity_options.map((option) => (
+                <li>{option}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <p class="detail-included-note">{site.tent_included_note}</p>
+      </div>
+
+      <div class="detail-cta card">
+        <h2>Povprašajte po terminu</h2>
+        <p>Pokličite ali pišite z datumom in lokacijo dogodka — dogovorimo se glede cene in postavitve.</p>
+        <div class="detail-cta__actions">
+          <a href={`tel:${site.contact.aljaz_phone.replace(/\s+/g, '')}`} class="btn btn--primary btn--block">Pokliči: {site.contact.aljaz_name}</a>
+          <a href={`tel:${site.contact.tina_phone.replace(/\s+/g, '')}`} class="btn btn--outline btn--block">Pokliči: {site.contact.tina_name}</a>
+          <a href={gmailComposeUrl(site.contact.email)} target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--block">{site.contact.email}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding-bottom: 0;
+  }
+
+  .back-link {
+    display: block;
+    width: fit-content;
+    margin-bottom: 16px;
+    color: var(--color-text-light);
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+  }
+
+  .back-link:hover {
+    color: var(--color-accent);
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .detail-info,
+  .detail-cta {
+    padding: 28px 30px;
+  }
+
+  .detail-info dl > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .detail-info dl > div:last-child {
+    border-bottom: none;
+  }
+
+  .detail-info dt {
+    color: var(--color-text-light);
+  }
+
+  .detail-info dd {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+
+  .detail-capacity {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .detail-capacity h3 {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+  }
+
+  .detail-capacity > p {
+    color: var(--color-text-light);
+    margin-bottom: 10px;
+  }
+
+  .detail-capacity__list li {
+    position: relative;
+    padding-left: 18px;
+    color: var(--color-text-light);
+    margin-bottom: 8px;
+  }
+
+  .detail-capacity__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .detail-included-note {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  .detail-cta p {
+    color: var(--color-text-light);
+  }
+
+  .detail-cta__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 760px) {
+    .detail-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

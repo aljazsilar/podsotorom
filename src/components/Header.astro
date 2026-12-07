@@ -1,0 +1,154 @@
+---
+import { getEntry } from 'astro:content';
+
+const settingsEntry = await getEntry('settings', 'site');
+const site = settingsEntry!.data;
+
+const navItems = [
+  { href: '/', label: 'Domov' },
+  { href: '/ponudba/', label: 'Šotori in grelci' },
+  { href: '/cenik/', label: 'Cenik' },
+  { href: '/kontakt/', label: 'Kontakt' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="logo">
+      <img src="/images/brand/logo.png" alt="Podsotorom" width="900" height="450" />
+    </a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Odpri meni">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="site-nav">
+      <ul>
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={currentPath === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href={`tel:${site.contact.aljaz_phone.replace(/\s+/g, '')}`} class="btn btn--primary header-cta">
+      Pokliči zdaj
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .logo img {
+    height: 44px;
+    width: auto;
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: 28px;
+  }
+
+  .site-nav a {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current='page'] {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+
+  .header-cta {
+    flex-shrink: 0;
+  }
+
+  .nav-toggle,
+  .nav-toggle-label {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .header-cta {
+      display: none;
+    }
+
+    .nav-toggle-label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      order: 3;
+    }
+
+    .nav-toggle-label span {
+      width: 24px;
+      height: 2px;
+      background: var(--color-text);
+      border-radius: 2px;
+    }
+
+    .site-nav {
+      order: 4;
+      flex-basis: 100%;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+
+    .site-nav ul {
+      flex-direction: column;
+      gap: 0;
+      padding: 12px 0 18px;
+    }
+
+    .site-nav a {
+      display: block;
+      padding: 10px 4px;
+    }
+
+    .nav-toggle:checked ~ .site-nav {
+      max-height: 260px;
+    }
+  }
+</style>

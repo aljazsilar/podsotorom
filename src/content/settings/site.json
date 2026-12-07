@@ -1,0 +1,39 @@
+{
+  "site": {
+  "hero_title": "NAJEM ŠOTOROV Z DOSTAVO IN MONTAŽO",
+  "hero_subtitle": "Vi poskrbite za družbo, za prostor poskrbimo mi.",
+  "hero_tagline": "Prostor za vaše najlepše trenutke.",
+  "intro_text": "Ponujamo najem kakovostnih zložljivih šotorov različnih dimenzij za rojstnodnevne zabave, poroke, piknike, družinska praznovanja, poslovne dogodke in druge posebne priložnosti.",
+  "intro_text_2": "Pri nas je najem enostaven in brez skrbi. Šotor pripeljemo neposredno na vašo lokacijo, ga strokovno postavimo in pripravimo za uporabo. Po končanem dogodku poskrbimo tudi za demontažo in odvoz.",
+  "services_title": "Kaj vključuje naša storitev?",
+  "services": [
+    "Dostava šotora na dogovorjeno lokacijo.",
+    "Profesionalna montaža šotora.",
+    "Namestitev stranskih sten in oken.",
+    "Priprava šotora za uporabo.",
+    "Demontaža po končanem dogodku.",
+    "Odvoz šotora."
+  ],
+  "process_title": "Kako poteka najem?",
+  "process_steps": [
+    "Izberete ustrezno velikost šotora.",
+    "Pošljete povpraševanje z datumom in lokacijo dogodka.",
+    "Dogovorimo se glede cene in termina.",
+    "Šotor dostavimo in postavimo na dogovorjeni lokaciji.",
+    "Vi brezskrbno uživate v svojem dogodku.",
+    "Po dogodku šotor pospravimo in odpeljemo."
+  ],
+  "closing_tagline": "Brez prevzemanja, brez postavljanja in brez skrbi. Za vse poskrbimo mi!",
+  "delivery_note": "Brezplačna dostava do 15 km oziroma po dogovoru.",
+  "tent_included_note": "V ceno najema šotora je vključena tudi celotna ureditev elektrike in ambientalne razsvetljave.",
+  "contact": {
+    "aljaz_name": "Aljaž",
+    "aljaz_phone": "030 336 120",
+    "tina_name": "Tina",
+    "tina_phone": "070 832 088",
+    "email": "info@podsotorom.si",
+    "instagram_handle": "@podsotorom.si",
+    "instagram_url": "https://instagram.com/podsotorom.si"
+  }
+  }
+}

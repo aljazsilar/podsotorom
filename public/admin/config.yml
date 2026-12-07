@@ -1,0 +1,114 @@
+backend:
+  name: github
+  repo: aljazsilar/podsotorom
+  branch: main
+
+site_url: https://podsotorom.si
+logo_url: /images/brand/logo.png
+locale: sl
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "sotori"
+    label: "Šotori"
+    label_singular: "Šotor"
+    description: "Velikosti šotorov, ki jih ponujate v najem."
+    folder: "src/content/tents"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    media_folder: "/images/tents/{{slug}}"
+    public_folder: "/images/tents/{{slug}}"
+    identifier_field: name
+    fields:
+      - { label: "Ime šotora", name: "name", widget: "string", hint: "npr. Šotor 5×5 m" }
+      - { label: "Slug (brez presledkov)", name: "slug", widget: "string", hint: "npr. sotor-5x5 — uporablja se v spletnem naslovu, samo male črke, številke in vezaji" }
+      - label: "Oznaka velikosti"
+        name: "size_label"
+        widget: "select"
+        options: ["mali", "srednji", "veliki"]
+      - { label: "Dimenzije", name: "dimensions", widget: "string", hint: "npr. 5 × 5 m" }
+      - { label: "Cena na dan (€)", name: "price_day", widget: "number", value_type: "int", min: 0 }
+      - { label: "Cena za vikend (€)", name: "price_weekend", widget: "number", value_type: "int", min: 0 }
+      - { label: "Uvodni stavek za kapaciteto", name: "capacity_intro", widget: "string", required: false, hint: "npr. 'V šotoru dimenzije 4 × 4 m je prostora za približno:'" }
+      - label: "Možnosti kapacitete"
+        name: "capacity_options"
+        widget: "list"
+        label_singular: "Možnost"
+        required: false
+        field: { label: "Opis možnosti", name: "item", widget: "string" }
+        hint: "npr. '20 stoječih oseb' ali '8 stolov (1 okrogla miza s premerom 1,5 m in 8 stoli)'"
+      - { label: "Opis", name: "description", widget: "text" }
+      - label: "Slike"
+        name: "images"
+        widget: "list"
+        label_singular: "Slika"
+        field: { label: "Slika", name: "src", widget: "image" }
+        hint: "Prva slika se prikaže kot naslovna fotografija šotora."
+      - { label: "Vrstni red prikaza", name: "order", widget: "number", value_type: "int", default: 0, hint: "Manjša številka = prikaže se prej." }
+
+  - name: "izdelki"
+    label: "Dodatna oprema"
+    label_singular: "Izdelek"
+    description: "Dodatni izdelki poleg šotorov (grelniki, ipd.)."
+    folder: "src/content/products"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    media_folder: "/images/products/{{slug}}"
+    public_folder: "/images/products/{{slug}}"
+    identifier_field: name
+    fields:
+      - { label: "Ime izdelka", name: "name", widget: "string" }
+      - { label: "Slug (brez presledkov)", name: "slug", widget: "string", hint: "npr. grelnik-2 — samo male črke, številke in vezaji" }
+      - { label: "Opis", name: "description", widget: "text" }
+      - label: "Slike"
+        name: "images"
+        widget: "list"
+        label_singular: "Slika"
+        field: { label: "Slika", name: "src", widget: "image" }
+      - { label: "Cena na dan (€, neobvezno)", name: "price_day", widget: "number", value_type: "int", required: false }
+      - { label: "Cena za vikend (€, neobvezno)", name: "price_weekend", widget: "number", value_type: "int", required: false }
+      - { label: "Opomba o ceni (npr. 'Cena po dogovoru')", name: "price_note", widget: "string", required: false }
+      - { label: "Vrstni red prikaza", name: "order", widget: "number", value_type: "int", default: 0 }
+
+  - name: "nastavitve"
+    label: "Nastavitve strani"
+    editor:
+      preview: false
+    files:
+      - name: "splosno"
+        label: "Besedila in kontakt"
+        file: "src/content/settings/site.json"
+        fields:
+          - { label: "Naslov (hero)", name: "hero_title", widget: "string" }
+          - { label: "Podnaslov (hero)", name: "hero_subtitle", widget: "string" }
+          - { label: "Slogan (hero)", name: "hero_tagline", widget: "string" }
+          - { label: "Uvodno besedilo 1", name: "intro_text", widget: "text" }
+          - { label: "Uvodno besedilo 2", name: "intro_text_2", widget: "text" }
+          - { label: "Naslov sekcije 'Storitve'", name: "services_title", widget: "string" }
+          - label: "Seznam storitev"
+            name: "services"
+            widget: "list"
+            field: { label: "Storitev", name: "item", widget: "string" }
+          - { label: "Naslov sekcije 'Postopek'", name: "process_title", widget: "string" }
+          - label: "Koraki postopka"
+            name: "process_steps"
+            widget: "list"
+            field: { label: "Korak", name: "item", widget: "string" }
+          - { label: "Zaključni slogan", name: "closing_tagline", widget: "string" }
+          - { label: "Opomba o dostavi (prikazana na strani Cenik)", name: "delivery_note", widget: "string" }
+          - { label: "Opomba o vključeni elektriki (prikazana pri vsakem šotoru)", name: "tent_included_note", widget: "string" }
+          - label: "Kontakt"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Ime (1. kontakt)", name: "aljaz_name", widget: "string" }
+              - { label: "Telefon (1. kontakt)", name: "aljaz_phone", widget: "string" }
+              - { label: "Ime (2. kontakt)", name: "tina_name", widget: "string" }
+              - { label: "Telefon (2. kontakt)", name: "tina_phone", widget: "string" }
+              - { label: "E-pošta", name: "email", widget: "string" }
+              - { label: "Instagram (prikaz)", name: "instagram_handle", widget: "string" }
+              - { label: "Instagram (povezava)", name: "instagram_url", widget: "string" }

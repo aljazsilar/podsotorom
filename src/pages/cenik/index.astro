@@ -1,0 +1,146 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { gmailComposeUrl } from '../../lib/links';
+
+const tents = (await getCollection('tents')).sort((a, b) => a.data.order - b.data.order);
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const settingsEntry = await getEntry('settings', 'site');
+const site = settingsEntry!.data;
+---
+
+<Layout title="Cenik" description="Cenik najema šotorov 4×4 m, 6×3 m in 8×4 m na dan ali za vikend, z dostavo in montažo.">
+  <section class="section page-hero">
+    <div class="container">
+      <span class="eyebrow">Cenik</span>
+      <h1 class="section-title">Pregledne cene, brez presenečenj</h1>
+      <p class="section-lead">Za točen izračun glede na lokacijo in trajanje dogodka nas pokličite ali pišite.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="price-table card">
+        <div class="price-table__row price-table__row--head">
+          <span>Šotor</span>
+          <span>Dimenzije</span>
+          <span>Cena na dan</span>
+          <span>Cena za vikend</span>
+        </div>
+        {tents.map((tent) => (
+          <div class="price-table__row">
+            <span class="price-table__name">{tent.data.name}</span>
+            <span>{tent.data.dimensions}</span>
+            <span class="price-table__price">{tent.data.price_day} €</span>
+            <span class="price-table__price">{tent.data.price_weekend} €</span>
+          </div>
+        ))}
+      </div>
+      <p class="delivery-note">{site.delivery_note}</p>
+
+      {products.length > 0 && (
+        <div class="price-table card price-table--products">
+          <div class="price-table__row price-table__row--head">
+            <span>Dodatna oprema</span>
+            <span style="grid-column: span 3;">Cena</span>
+          </div>
+          {products.map((product) => (
+            <div class="price-table__row">
+              <span class="price-table__name">{product.data.name}</span>
+              <span class="price-note" style="grid-column: span 3;">{product.data.price_note}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div class="price-cta">
+        <a href={`tel:${site.contact.aljaz_phone.replace(/\s+/g, '')}`} class="btn btn--primary">Pokliči za ponudbo</a>
+        <a href={gmailComposeUrl(site.contact.email)} target="_blank" rel="noopener noreferrer" class="btn btn--outline">Pošlji e-pošto</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding-bottom: 0;
+  }
+
+  .price-table {
+    display: flex;
+    flex-direction: column;
+    margin-top: 32px;
+  }
+
+  .price-table--products {
+    margin-top: 24px;
+  }
+
+  .delivery-note {
+    margin-top: 14px;
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+  }
+
+  .price-table__row {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--color-border);
+    gap: 10px;
+  }
+
+  .price-table__row:last-child {
+    border-bottom: none;
+  }
+
+  .price-table__row--head {
+    background: var(--color-bg);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-light);
+  }
+
+  .price-table__name {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+
+  .price-table__price {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .price-note {
+    color: var(--color-text-light);
+    font-style: italic;
+    font-size: 0.92rem;
+  }
+
+  .price-cta {
+    display: flex;
+    gap: 14px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 640px) {
+    .price-table__row {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 6px;
+    }
+    .price-table__row--head span:nth-child(2) {
+      display: none;
+    }
+    .price-table__row span:nth-child(2):not(.price-table__row--head *) {
+      grid-column: 1 / -1;
+      color: var(--color-text-light);
+      font-size: 0.85rem;
+    }
+  }
+</style>

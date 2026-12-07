@@ -1,0 +1,230 @@
+---
+interface Props {
+  images: string[];
+  alt: string;
+}
+
+const { images, alt } = Astro.props;
+---
+
+<div class="gallery" data-gallery>
+  {images.map((src, i) => (
+    <button
+      type="button"
+      class="gallery__item"
+      data-index={i}
+      aria-label={`Odpri sliko ${i + 1} od ${images.length}`}
+    >
+      <img src={src} alt={`${alt} — fotografija ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} width="800" height="600" />
+    </button>
+  ))}
+
+  <div class="lightbox" data-lightbox hidden>
+    <button type="button" class="lightbox__close" data-lightbox-close aria-label="Zapri">✕</button>
+    {images.length > 1 && (
+      <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Prejšnja slika">‹</button>
+    )}
+    <figure class="lightbox__figure">
+      <img data-lightbox-image src="" alt="" />
+      {images.length > 1 && <figcaption class="lightbox__counter" data-lightbox-counter></figcaption>}
+    </figure>
+    {images.length > 1 && (
+      <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Naslednja slika">›</button>
+    )}
+  </div>
+</div>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .gallery__item {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--color-accent-soft);
+    border: none;
+    padding: 0;
+    cursor: zoom-in;
+    display: block;
+  }
+
+  .gallery__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+  }
+
+  .gallery__item:hover img {
+    transform: scale(1.04);
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(8, 15, 26, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox[hidden] {
+    display: none;
+  }
+
+  .lightbox__figure {
+    margin: 0;
+    max-width: min(92vw, 1100px);
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lightbox__figure img {
+    max-width: 100%;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .lightbox__counter {
+    color: #dce7f2;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+  }
+
+  .lightbox__close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .lightbox__close:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .lightbox__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .lightbox__nav:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .lightbox__nav--prev {
+    left: 18px;
+  }
+
+  .lightbox__nav--next {
+    right: 18px;
+  }
+
+  @media (max-width: 640px) {
+    .lightbox__nav {
+      width: 42px;
+      height: 42px;
+      font-size: 1.4rem;
+    }
+    .lightbox__close {
+      width: 38px;
+      height: 38px;
+      top: 10px;
+      right: 10px;
+    }
+  }
+</style>
+
+<script>
+  function setUpGallery(root: HTMLElement) {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('.gallery__item'));
+    const lightbox = root.querySelector<HTMLDivElement>('[data-lightbox]');
+    if (!lightbox || buttons.length === 0) return;
+
+    const image = lightbox.querySelector<HTMLImageElement>('[data-lightbox-image]')!;
+    const counter = lightbox.querySelector<HTMLElement>('[data-lightbox-counter]');
+    const closeBtn = lightbox.querySelector<HTMLButtonElement>('[data-lightbox-close]')!;
+    const prevBtn = lightbox.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
+    const nextBtn = lightbox.querySelector<HTMLButtonElement>('[data-lightbox-next]');
+
+    const slides = buttons.map((btn) => {
+      const img = btn.querySelector('img')!;
+      return { src: img.src, alt: img.alt };
+    });
+
+    let current = 0;
+    let lastFocused: HTMLElement | null = null;
+
+    function show(index: number) {
+      current = (index + slides.length) % slides.length;
+      const slide = slides[current];
+      image.src = slide.src;
+      image.alt = slide.alt;
+      if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+    }
+
+    function open(index: number) {
+      lastFocused = document.activeElement as HTMLElement;
+      show(index);
+      lightbox!.hidden = false;
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function close() {
+      lightbox!.hidden = true;
+      document.body.style.overflow = '';
+      lastFocused?.focus();
+    }
+
+    buttons.forEach((btn, i) => {
+      btn.addEventListener('click', () => open(i));
+    });
+
+    closeBtn.addEventListener('click', close);
+    prevBtn?.addEventListener('click', () => show(current - 1));
+    nextBtn?.addEventListener('click', () => show(current + 1));
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox!.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach(setUpGallery);
+</script>

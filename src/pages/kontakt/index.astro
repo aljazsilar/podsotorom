@@ -1,0 +1,94 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getEntry } from 'astro:content';
+import { gmailComposeUrl } from '../../lib/links';
+
+const settingsEntry = await getEntry('settings', 'site');
+const site = settingsEntry!.data;
+---
+
+<Layout title="Kontakt" description={`Pokličite ali pišite za najem šotora — ${site.contact.aljaz_name} in ${site.contact.tina_name}.`}>
+  <section class="section page-hero">
+    <div class="container">
+      <span class="eyebrow">Kontakt</span>
+      <h1 class="section-title">Povejte nam za vaš dogodek</h1>
+      <p class="section-lead">Za povpraševanje, datum in lokacijo dogodka nas pokličite ali pišite — vse ostalo se dogovorimo osebno.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container contact-grid">
+      <a class="contact-card card" href={`tel:${site.contact.aljaz_phone.replace(/\s+/g, '')}`}>
+        <span class="contact-card__icon" aria-hidden="true">📞</span>
+        <h3>{site.contact.aljaz_name}</h3>
+        <p>{site.contact.aljaz_phone}</p>
+      </a>
+
+      <a class="contact-card card" href={`tel:${site.contact.tina_phone.replace(/\s+/g, '')}`}>
+        <span class="contact-card__icon" aria-hidden="true">📞</span>
+        <h3>{site.contact.tina_name}</h3>
+        <p>{site.contact.tina_phone}</p>
+      </a>
+
+      <a class="contact-card card" href={gmailComposeUrl(site.contact.email)} target="_blank" rel="noopener noreferrer">
+        <span class="contact-card__icon" aria-hidden="true">✉️</span>
+        <h3>E-pošta</h3>
+        <p>{site.contact.email}</p>
+      </a>
+
+      <a class="contact-card card" href={site.contact.instagram_url} target="_blank" rel="noopener noreferrer">
+        <span class="contact-card__icon" aria-hidden="true">📷</span>
+        <h3>Instagram</h3>
+        <p>{site.contact.instagram_handle}</p>
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-hero {
+    padding-bottom: 0;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 36px 20px;
+    gap: 6px;
+  }
+
+  .contact-card__icon {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+
+  .contact-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 2px;
+  }
+
+  .contact-card p {
+    color: var(--color-text-light);
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .contact-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

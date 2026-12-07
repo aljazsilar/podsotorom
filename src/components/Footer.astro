@@ -1,0 +1,104 @@
+---
+import { getEntry } from 'astro:content';
+import { gmailComposeUrl } from '../lib/links';
+
+const settingsEntry = await getEntry('settings', 'site');
+const site = settingsEntry!.data;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo-badge">
+        <img src="/images/brand/logo-tagline.png" alt={`Podsotorom — ${site.hero_tagline}`} width="1100" height="550" />
+      </span>
+    </div>
+
+    <div class="footer-col">
+      <h3>Kontakt</h3>
+      <ul>
+        <li><a href={`tel:${site.contact.aljaz_phone.replace(/\s+/g, '')}`}>{site.contact.aljaz_name}: {site.contact.aljaz_phone}</a></li>
+        <li><a href={`tel:${site.contact.tina_phone.replace(/\s+/g, '')}`}>{site.contact.tina_name}: {site.contact.tina_phone}</a></li>
+        <li><a href={gmailComposeUrl(site.contact.email)} target="_blank" rel="noopener noreferrer">{site.contact.email}</a></li>
+        <li><a href={site.contact.instagram_url} target="_blank" rel="noopener noreferrer">{site.contact.instagram_handle}</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Povezave</h3>
+      <ul>
+        <li><a href="/ponudba/">Šotori in grelci</a></li>
+        <li><a href="/cenik/">Cenik</a></li>
+        <li><a href="/kontakt/">Kontakt</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {year} Podsotorom. Vse pravice pridržane.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-navy);
+    color: #eef1ee;
+    padding-top: 56px;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .footer-logo-badge {
+    display: inline-block;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 16px;
+  }
+
+  .footer-logo-badge img {
+    height: 58px;
+    width: auto;
+    display: block;
+  }
+
+  .footer-col h3 {
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+
+  .footer-col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col a {
+    color: #aac3da;
+    font-size: 0.95rem;
+  }
+
+  .footer-col a:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-bottom {
+    padding: 20px 24px;
+    text-align: center;
+    color: #7e97ad;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 700px) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

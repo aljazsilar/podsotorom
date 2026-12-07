@@ -1,0 +1,25 @@
+{
+  "name": "Šotor 8×4 m",
+  "slug": "sotor-8x4",
+  "size_label": "veliki",
+  "dimensions": "8 × 4 m",
+  "price_day": 160,
+  "price_weekend": 200,
+  "capacity_intro": "V šotoru dimenzije 8 × 4 m je prostora za približno:",
+  "capacity_options": [
+    "32 stoječih oseb",
+    "32 sedečih oseb (4 gasilske klopi dolžine 2 m)",
+    "30 stolov v vrstah",
+    "16 stolov (2 okrogli mizi s premerom 1,5 m in po 8 stolov)"
+  ],
+  "description": "V šotor lahko postavite klopi, mize, oder ali plesišče. Primeren je za večja praznovanja, poroke, piknike, poslovne dogodke in druge večje prireditve.",
+  "images": [
+    "/images/tents/sotor-8x4/01.jpg",
+    "/images/tents/sotor-8x4/02.jpg",
+    "/images/tents/sotor-8x4/03.jpg",
+    "/images/tents/sotor-8x4/04.jpg",
+    "/images/tents/sotor-8x4/05.jpg",
+    "/images/tents/sotor-8x4/06.jpg"
+  ],
+  "order": 3
+}

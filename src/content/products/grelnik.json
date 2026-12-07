@@ -1,0 +1,11 @@
+{
+  "name": "Plinski grelnik",
+  "slug": "grelnik",
+  "description": "Prostostoječi plinski grelnik za ogrevanje prostora pod šotorom ali na terasi. Odličen dodatek za dogodke v hladnejših mesecih, da gostom zagotovite prijetno toploto.",
+  "images": [
+    "/images/products/grelnik/01.jpg",
+    "/images/products/grelnik/02.jpg"
+  ],
+  "price_note": "20 €/dan + poraba plina.",
+  "order": 1
+}
