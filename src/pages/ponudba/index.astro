@@ -1,10 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import OfferCard from '../../components/OfferCard.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 
 const tents = (await getCollection('tents')).sort((a, b) => a.data.order - b.data.order);
 const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const settingsEntry = await getEntry('settings', 'site');
+const site = settingsEntry!.data;
 ---
 
 <Layout title="Šotori in grelci" description="Najem šotorov 4×4 m, 6×3 m in 8×4 m ter plinskih grelnikov, z dostavo in montažo.">
@@ -31,6 +33,7 @@ const products = (await getCollection('products')).sort((a, b) => a.data.order -
             capacityOptions={tent.data.capacity_options}
             priceDay={tent.data.price_day}
             priceWeekend={tent.data.price_weekend}
+            deliveryNote={site.delivery_note}
           />
         ))}
       </div>

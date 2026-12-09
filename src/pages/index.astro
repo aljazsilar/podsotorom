@@ -79,6 +79,7 @@ const heroImage = tents[0]?.data.images[0] ?? '/images/tents/sotor-4x4/01.jpg';
             capacityOptions={tent.data.capacity_options}
             priceDay={tent.data.price_day}
             priceWeekend={tent.data.price_weekend}
+            deliveryNote={site.delivery_note}
           />
         ))}
         {products.map((product) => (

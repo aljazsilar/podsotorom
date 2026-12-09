@@ -53,6 +53,8 @@ const settings = defineCollection({
       email: z.string(),
       instagram_handle: z.string(),
       instagram_url: z.string(),
+      location_name: z.string(),
+      location_map_url: z.string(),
     }),
   }),
 });

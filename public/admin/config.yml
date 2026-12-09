@@ -112,3 +112,5 @@ collections:
               - { label: "E-pošta", name: "email", widget: "string" }
               - { label: "Instagram (prikaz)", name: "instagram_handle", widget: "string" }
               - { label: "Instagram (povezava)", name: "instagram_url", widget: "string" }
+              - { label: "Lokacija (prikaz, npr. 'Zbilje, Medvode')", name: "location_name", widget: "string" }
+              - { label: "Lokacija (povezava do zemljevida)", name: "location_map_url", widget: "string" }

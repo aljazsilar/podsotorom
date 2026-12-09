@@ -33,7 +33,9 @@
     "tina_phone": "070 832 088",
     "email": "info@podsotorom.si",
     "instagram_handle": "@podsotorom.si",
-    "instagram_url": "https://instagram.com/podsotorom.si"
+    "instagram_url": "https://instagram.com/podsotorom.si",
+    "location_name": "Zbilje, Medvode",
+    "location_map_url": "https://www.google.com/maps/search/?api=1&query=Zbilje%2C%20Medvode"
   }
   }
 }

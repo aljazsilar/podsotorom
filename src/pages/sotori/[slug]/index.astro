@@ -53,6 +53,7 @@ const site = settingsEntry!.data;
             <dd>{price_weekend} €</dd>
           </div>
         </dl>
+        <p class="detail-delivery-note">{site.delivery_note}</p>
 
         {capacity_options && capacity_options.length > 0 && (
           <div class="detail-capacity">
@@ -130,6 +131,12 @@ const site = settingsEntry!.data;
     margin: 0;
     font-family: var(--font-heading);
     font-weight: 600;
+  }
+
+  .detail-delivery-note {
+    margin-top: 14px;
+    color: var(--color-text-light);
+    font-size: 0.9rem;
   }
 
   .detail-capacity {

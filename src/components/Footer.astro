@@ -3,6 +3,7 @@ import { getEntry } from 'astro:content';
 import { gmailComposeUrl } from '../lib/links';
 import GmailIcon from './icons/GmailIcon.astro';
 import InstagramIcon from './icons/InstagramIcon.astro';
+import LocationIcon from './icons/LocationIcon.astro';
 
 const settingsEntry = await getEntry('settings', 'site');
 const site = settingsEntry!.data;
@@ -32,6 +33,12 @@ const year = new Date().getFullYear();
           <a class="footer-icon-link" href={site.contact.instagram_url} target="_blank" rel="noopener noreferrer">
             <InstagramIcon size={18} />
             {site.contact.instagram_handle}
+          </a>
+        </li>
+        <li>
+          <a class="footer-icon-link" href={site.contact.location_map_url} target="_blank" rel="noopener noreferrer">
+            <LocationIcon size={18} class="footer-location-icon" />
+            {site.contact.location_name}
           </a>
         </li>
       </ul>
@@ -101,6 +108,11 @@ const year = new Date().getFullYear();
     display: inline-flex;
     align-items: center;
     gap: 8px;
+  }
+
+  .footer-location-icon {
+    color: var(--color-accent);
+    flex-shrink: 0;
   }
 
   .footer-col a:hover {

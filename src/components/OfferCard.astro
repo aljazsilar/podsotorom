@@ -10,9 +10,10 @@ interface Props {
   priceDay?: number;
   priceWeekend?: number;
   priceNote?: string;
+  deliveryNote?: string;
 }
 
-const { href, image, name, subtitle, description, capacityIntro, capacityOptions, priceDay, priceWeekend, priceNote } = Astro.props;
+const { href, image, name, subtitle, description, capacityIntro, capacityOptions, priceDay, priceWeekend, priceNote, deliveryNote } = Astro.props;
 ---
 
 <a href={href} class="offer-card card">
@@ -37,16 +38,19 @@ const { href, image, name, subtitle, description, capacityIntro, capacityOptions
     )}
 
     {priceDay && priceWeekend ? (
-      <div class="offer-card__prices">
-        <div>
-          <span class="offer-card__price-label">Na dan</span>
-          <span class="offer-card__price-value">{priceDay} €</span>
+      <Fragment>
+        <div class="offer-card__prices">
+          <div>
+            <span class="offer-card__price-label">Na dan</span>
+            <span class="offer-card__price-value">{priceDay} €</span>
+          </div>
+          <div>
+            <span class="offer-card__price-label">Vikend</span>
+            <span class="offer-card__price-value">{priceWeekend} €</span>
+          </div>
         </div>
-        <div>
-          <span class="offer-card__price-label">Vikend</span>
-          <span class="offer-card__price-value">{priceWeekend} €</span>
-        </div>
-      </div>
+        {deliveryNote && <p class="offer-card__delivery-note">{deliveryNote}</p>}
+      </Fragment>
     ) : priceNote ? (
       <p class="offer-card__price-note">{priceNote}</p>
     ) : null}
@@ -167,6 +171,13 @@ const { href, image, name, subtitle, description, capacityIntro, capacityOptions
     font-weight: 700;
     font-size: 1.15rem;
     color: var(--color-text);
+  }
+
+  .offer-card__delivery-note {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin-top: -4px;
+    margin-bottom: 16px;
   }
 
   .offer-card__price-note {
