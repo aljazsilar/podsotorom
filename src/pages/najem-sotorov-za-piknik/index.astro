@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import OccasionContent from '../../components/OccasionContent.astro';
+---
+
+<Layout
+  title="Najem šotora za piknik"
+  description="Najem šotorov za piknike, družinska srečanja in zabave na prostem. Dostava in postavitev v Ljubljani, Medvodah in okolici."
+>
+  <section class="section page-hero">
+    <div class="container">
+      <span class="eyebrow">Najem šotorov</span>
+      <h1 class="section-title">Najem šotorov za piknike in družinska srečanja</h1>
+      <p class="section-lead">
+        Načrtujete piknik, družinsko srečanje ali druženje s prijatelji? S šotorom lahko ustvarite prijeten prostor
+        za goste in poskrbite za boljšo organizacijo dogodka.
+      </p>
+    </div>
+  </section>
+
+  <OccasionContent
+    slug="najem-sotorov-za-piknik"
+    image="/images/tents/sotor-4x4/01.jpg"
+    imageAlt="Postavljen manjši šotor za piknik na travniku"
+    paragraphs={[
+      'Pri Podsotorom ponujamo najem šotorov za piknike in različna praznovanja na prostem, izberete pa lahko tudi ustrezno velikost glede na svoje potrebe.',
+      'Poskrbimo za dostavo, postavitev in demontažo, po želji pa dodamo tudi plinski grelnik za hladnejše večere.',
+      'Pošljite nam povpraševanje in preverite razpoložljivost šotora za vaš termin.',
+    ]}
+  />
+</Layout>
+
+<style>
+  .page-hero {
+    padding-bottom: 0;
+  }
+</style>

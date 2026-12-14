@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import OccasionContent from '../../components/OccasionContent.astro';
+---
+
+<Layout
+  title="Najem prireditvenih šotorov"
+  description="Najem prireditvenih šotorov za dogodke, praznovanja in druženja. Dostava, montaža in demontaža v Ljubljani, Medvodah in okolici."
+>
+  <section class="section page-hero">
+    <div class="container">
+      <span class="eyebrow">Najem šotorov</span>
+      <h1 class="section-title">Najem prireditvenih šotorov za dogodke</h1>
+      <p class="section-lead">
+        Za organizacijo dogodka na prostem je pomembno zagotoviti primeren prostor za obiskovalce in goste —
+        pomagamo vam izbrati ustrezno velikost šotora glede na prostor in potrebe dogodka.
+      </p>
+    </div>
+  </section>
+
+  <OccasionContent
+    slug="najem-prireditvenih-sotorov"
+    image="/images/tents/sotor-8x4/02.jpg"
+    imageAlt="Postavljen prireditveni šotor za dogodek na prostem"
+    paragraphs={[
+      'Pri Podsotorom ponujamo najem šotorov za različne vrste dogodkov, zasebnih praznovanj in prireditev, od manjših druženj do večjih prireditev.',
+      'Naše storitve vključujejo dogovor, dostavo, postavitev in demontažo šotora, po potrebi pa poskrbimo tudi za razsvetljavo in ogrevanje prostora.',
+      'Za več informacij in ponudbo nas kontaktirajte.',
+    ]}
+  />
+</Layout>
+
+<style>
+  .page-hero {
+    padding-bottom: 0;
+  }
+</style>

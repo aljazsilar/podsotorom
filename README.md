@@ -37,6 +37,8 @@ Ta žeton deluje kot geslo za urejanje strani — ne pošiljaj ga po e-pošti al
    - **Šotori** — uredi obstoječi šotor (ime, dimenzije, ceni, opis, kapaciteta, slike) ali dodaj novega z gumbom **+ New Šotor**.
    - **Dodatna oprema** — enako za grelnik ali morebitne nove izdelke.
    - **Nastavitve strani → Besedila in kontakt** — telefonski številki, e-pošta, Instagram, lokacija, besedila na strani (naslov, storitve, koraki najema, opomba o dostavi ipd.).
+
+Poleg glavnih strani obstajajo še štiri SEO podstrani za posamezne priložnosti (poroke, rojstni dnevi, pikniki, prireditve) na `/najem-sotorov-za-poroke/`, `/najem-sotorov-za-rojstni-dan/`, `/najem-sotorov-za-piknik/` in `/najem-prireditvenih-sotorov/`. Besedilo na teh straneh je v `src/pages/<ime-strani>/index.astro` — za urejanje besedila trenutno ni vmesnika v CMS-ju, uredi neposredno v kodi.
 4. Za zamenjavo ali dodajanje slike klikni na polje slike → izberi novo fotografijo s svojega računalnika/telefona. Pri dodajanju novih slik za šotor jih dodaš v seznam "Slike" s klikom na **Add**.
 5. Ko si zadovoljen s spremembo, zgoraj desno klikni **Save**, nato **Publish → Publish now**.
 6. Objava stran avtomatsko zgradi in objavi v približno eni minuti — po tem času preprosto osveži `podsotorom.si`, da vidiš spremembo.

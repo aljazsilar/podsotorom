@@ -4,6 +4,7 @@ import { gmailComposeUrl } from '../lib/links';
 import GmailIcon from './icons/GmailIcon.astro';
 import InstagramIcon from './icons/InstagramIcon.astro';
 import LocationIcon from './icons/LocationIcon.astro';
+import { occasionPages } from '../lib/occasions';
 
 const settingsEntry = await getEntry('settings', 'site');
 const site = settingsEntry!.data;
@@ -50,6 +51,9 @@ const year = new Date().getFullYear();
         <li><a href="/ponudba/">Šotori in grelci</a></li>
         <li><a href="/cenik/">Cenik</a></li>
         <li><a href="/kontakt/">Kontakt</a></li>
+        {occasionPages.map((occasion) => (
+          <li><a href={`/${occasion.slug}/`}>{occasion.label}</a></li>
+        ))}
       </ul>
     </div>
   </div>

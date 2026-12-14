@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import OccasionContent from '../../components/OccasionContent.astro';
+---
+
+<Layout
+  title="Najem šotora za poroko"
+  description="Iščete šotor za poroko? Pri Podsotorom ponujamo najem šotorov z dostavo, postavitvijo in demontažo na območju Ljubljane, Medvod in okolice."
+>
+  <section class="section page-hero">
+    <div class="container">
+      <span class="eyebrow">Najem šotorov</span>
+      <h1 class="section-title">Najem šotorov za poroke</h1>
+      <p class="section-lead">
+        Organizirate poroko na prostem in potrebujete primeren prostor za svoje goste? Najem poročnega šotora je
+        odlična rešitev za praznovanje na vrtu, domačem dvorišču ali drugi lokaciji na prostem.
+      </p>
+    </div>
+  </section>
+
+  <OccasionContent
+    slug="najem-sotorov-za-poroke"
+    image="/images/tents/sotor-8x4/01.jpg"
+    imageAlt="Postavljen velik šotor za poroko na prostem"
+    paragraphs={[
+      'Pri Podsotorom ponujamo najem šotorov za različne priložnosti, tudi za poroke. Poskrbimo za dostavo, postavitev in demontažo, da lahko brez skrbi uživate v svojem posebnem dnevu.',
+      'Na voljo so različne velikosti šotorov, ki jih prilagodimo številu gostov in prostoru, kjer bo potekala poroka — od manjših družinskih praznovanj do večjih porok z vrsto gostov.',
+      'Kontaktirajte nas in skupaj bomo poiskali primerno rešitev za vašo poroko.',
+    ]}
+  />
+</Layout>
+
+<style>
+  .page-hero {
+    padding-bottom: 0;
+  }
+</style>

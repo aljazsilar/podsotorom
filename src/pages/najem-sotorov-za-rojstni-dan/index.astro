@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import OccasionContent from '../../components/OccasionContent.astro';
+---
+
+<Layout
+  title="Najem šotora za rojstni dan"
+  description="Organizirate rojstnodnevno zabavo? Najemite šotor za praznovanje na prostem. Dostava, postavitev in demontaža v Ljubljani, Medvodah in okolici."
+>
+  <section class="section page-hero">
+    <div class="container">
+      <span class="eyebrow">Najem šotorov</span>
+      <h1 class="section-title">Najem šotorov za rojstnodnevne zabave</h1>
+      <p class="section-lead">
+        Načrtujete rojstnodnevno zabavo na domačem vrtu, dvorišču ali drugi lokaciji na prostem? S šotorom lahko
+        ustvarite prijeten prostor za druženje, pogostitev in zabavo gostov.
+      </p>
+    </div>
+  </section>
+
+  <OccasionContent
+    slug="najem-sotorov-za-rojstni-dan"
+    image="/images/tents/sotor-6x3/01.jpg"
+    imageAlt="Postavljen šotor za rojstnodnevno zabavo na vrtu"
+    paragraphs={[
+      'Pri Podsotorom ponujamo najem šotorov različnih velikosti za manjše in večje rojstnodnevne zabave, prilagojene vašemu prostoru in številu gostov.',
+      'Poskrbimo za dostavo, postavitev in demontažo šotora, tako da se lahko vi posvetite organizaciji praznovanja.',
+      'Za ponudbo nam sporočite datum praznovanja in lokacijo dogodka.',
+    ]}
+  />
+</Layout>
+
+<style>
+  .page-hero {
+    padding-bottom: 0;
+  }
+</style>

@@ -12,7 +12,10 @@ const products = (await getCollection('products')).sort((a, b) => a.data.order -
 const heroImage = tents[0]?.data.images[0] ?? '/images/tents/sotor-4x4/01.jpg';
 ---
 
-<Layout title="Najem šotorov z dostavo in montažo">
+<Layout
+  title="Najem šotorov Ljubljana in Medvode"
+  description="Najem šotorov v Ljubljani, Medvodah in okolici. Šotori za poroke, rojstne dneve, piknike in dogodke. Dostava, postavitev in demontaža. Preverite ponudbo!"
+>
   <section class="hero">
     <div class="container hero__inner">
       <div class="hero__copy">
