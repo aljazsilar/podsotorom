@@ -1,21 +1,25 @@
 ---
 import { getEntry } from 'astro:content';
 import { gmailComposeUrl } from '../lib/links';
-import { occasionPages } from '../lib/occasions';
+import { occasionPages, areaPages } from '../lib/occasions';
 
 interface Props {
   slug: string;
   image: string;
   imageAlt: string;
   paragraphs: string[];
+  /** Dodatni razdelki z naslovom H2 pod uvodnim besedilom. */
+  sections?: { title: string; text: string[] }[];
+  /** Pogosta vprašanja — prikazana na strani in poslana Googlu kot FAQPage. */
+  faq?: { q: string; a: string }[];
 }
 
-const { slug, image, imageAlt, paragraphs } = Astro.props;
+const { slug, image, imageAlt, paragraphs, sections = [], faq = [] } = Astro.props;
 
 const settingsEntry = await getEntry('settings', 'site');
 const site = settingsEntry!.data;
 
-const otherOccasions = occasionPages.filter((occasion) => occasion.slug !== slug);
+const otherOccasions = [...occasionPages, ...areaPages].filter((occasion) => occasion.slug !== slug);
 ---
 
 <section class="section section--alt">
@@ -35,6 +39,35 @@ const otherOccasions = occasionPages.filter((occasion) => occasion.slug !== slug
     </div>
   </div>
 </section>
+
+{sections.length > 0 && (
+  <section class="section">
+    <div class="container occasion-sections">
+      {sections.map((section) => (
+        <div>
+          <h2>{section.title}</h2>
+          {section.text.map((t) => <p>{t}</p>)}
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+{faq.length > 0 && (
+  <section class="section section--alt">
+    <div class="container">
+      <span class="eyebrow">Pogosta vprašanja</span>
+      <div class="faq-list">
+        {faq.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
 
 <section class="section">
   <div class="container">
@@ -74,6 +107,27 @@ const otherOccasions = occasionPages.filter((occasion) => occasion.slug !== slug
     gap: 14px;
     margin-top: 24px;
     flex-wrap: wrap;
+  }
+
+  .occasion-sections {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 48px;
+  }
+
+  .occasion-sections h2 {
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+  }
+
+  .occasion-sections p {
+    color: var(--color-text-light);
+  }
+
+  @media (max-width: 760px) {
+    .occasion-sections {
+      grid-template-columns: 1fr;
+    }
   }
 
   .related-links {

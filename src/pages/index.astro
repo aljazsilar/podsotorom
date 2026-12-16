@@ -2,6 +2,37 @@
 import Layout from '../layouts/Layout.astro';
 import OfferCard from '../components/OfferCard.astro';
 import { getCollection, getEntry } from 'astro:content';
+import { occasionPages } from '../lib/occasions';
+import { osrednjaSlovenija, gorenjska } from '../lib/areas';
+import { faqSchema } from '../lib/faq';
+
+const faq = [
+  {
+    q: 'Koliko stane najem šotora?',
+    a: 'Najem šotora stane od 90 € na dan (šotor 4 × 4 m) do 160 € na dan (šotor 8 × 4 m). Najem za vikend stane od 130 € do 200 €. V ceno so vključeni dostava do 15 km, montaža, demontaža ter ureditev elektrike in razsvetljave.',
+  },
+  {
+    q: 'Za koliko oseb je šotor?',
+    a: 'V šotor 4 × 4 m gre približno 20 oseb, v šotor 6 × 3 m približno 25 oseb in v šotor 8 × 4 m približno 32 oseb. Za več gostov lahko najamete več šotorov hkrati.',
+  },
+  {
+    q: 'Kje lahko najamem šotor?',
+    a: 'Šotore dostavljamo iz Zbilj pri Medvodah po Ljubljani, Osrednji Sloveniji in Gorenjski. Dostava je brezplačna do 15 km, za bolj oddaljene lokacije se dogovorimo.',
+  },
+  {
+    q: 'Ali šotor postavite vi?',
+    a: 'Da. Najem šotora vključuje dostavo na lokacijo, montažo, namestitev stranskih sten in oken, demontažo in odvoz — vam ni treba ničesar prevzemati ali postavljati.',
+  },
+  {
+    q: 'Za koliko časa lahko najamem šotor?',
+    a: 'Šotor lahko najamete za en dan, za vikend ali za več dni.',
+  },
+  {
+    q: 'Kako rezerviram šotor?',
+    a: 'Pokličite nas ali pošljite povpraševanje z datumom in lokacijo dogodka. Preverimo razpoložljivost šotora in se dogovorimo za ceno in termin.',
+  },
+];
+
 
 const settingsEntry = await getEntry('settings', 'site');
 const site = settingsEntry!.data;
@@ -13,8 +44,9 @@ const heroImage = tents[0]?.data.images[0] ?? '/images/tents/sotor-4x4/01.jpg';
 ---
 
 <Layout
-  title="Najem šotorov Ljubljana in Medvode"
-  description="Najem šotorov v Ljubljani, Medvodah in okolici. Šotori za poroke, rojstne dneve, piknike in dogodke. Dostava, postavitev in demontaža. Preverite ponudbo!"
+  title="Najem šotorov z dostavo in montažo – Ljubljana, Gorenjska"
+  description="Najem šotorov za poroke, rojstne dneve, zabave, piknike in poslovne dogodke. Dostava, montaža in demontaža v Ljubljani, Medvodah in na Gorenjskem. Od 90 €/dan."
+  schema={faqSchema(faq)}
 >
   <section class="hero">
     <div class="container hero__inner">
@@ -35,7 +67,7 @@ const heroImage = tents[0]?.data.images[0] ?? '/images/tents/sotor-4x4/01.jpg';
 
   <section class="hero-photo">
     <div class="container">
-      <img src={heroImage} alt="Postavljen šotor za najem" width="1600" height="900" loading="eager" />
+      <img src={heroImage} alt="Najem šotora z dostavo in montažo — postavljen šotor za dogodek" width="1600" height="900" loading="eager" />
     </div>
   </section>
 
@@ -100,6 +132,57 @@ const heroImage = tents[0]?.data.images[0] ?? '/images/tents/sotor-4x4/01.jpg';
   </section>
 
   <section class="section section--alt">
+    <div class="container">
+      <span class="eyebrow">Šotor za vsako priložnost</span>
+      <h2 class="section-title">Najem šotora za poroko, zabavo ali poslovni dogodek</h2>
+      <p class="section-lead">
+        Šotori za najem so primerni za zasebne dogodke in prireditve: poroke, rojstne dneve in abrahame, krste,
+        obhajila in birme, dekliščine in fantovščine, vrtne zabave in piknike, team buildinge, otvoritve in veselice.
+      </p>
+      <ul class="occasion-links">
+        {occasionPages.map((occasion) => (
+          <li><a href={`/${occasion.slug}/`}>{occasion.label} →</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Območje dostave</span>
+      <h2 class="section-title">Najem šotorov v Ljubljani in na Gorenjskem</h2>
+      <p class="section-lead">
+        Šotore dostavljamo iz Zbilj pri Medvodah. Brezplačna dostava do 15 km, za bolj oddaljene kraje se dogovorimo.
+      </p>
+      <div class="area-grid">
+        <div>
+          <h3><a href="/najem-sotorov-ljubljana/">Ljubljana in Osrednja Slovenija</a></h3>
+          <p>{osrednjaSlovenija.join(', ')}</p>
+        </div>
+        <div>
+          <h3><a href="/najem-sotorov-gorenjska/">Gorenjska</a></h3>
+          <p>{gorenjska.join(', ')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <span class="eyebrow">Pogosta vprašanja</span>
+      <h2 class="section-title">Vse o najemu šotora</h2>
+      <div class="faq-list">
+        {faq.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container">
       <span class="eyebrow">{site.process_title}</span>
       <h2 class="section-title">Preprosto, v šestih korakih</h2>
@@ -251,6 +334,39 @@ const heroImage = tents[0]?.data.images[0] ?? '/images/tents/sotor-4x4/01.jpg';
     color: var(--color-text-light);
   }
 
+  .occasion-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .occasion-links a {
+    display: block;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .area-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 24px;
+  }
+
+  .area-grid h3 a {
+    color: var(--color-navy);
+  }
+
+  .area-grid p {
+    color: var(--color-text-light);
+  }
+
   .cta-banner {
     background: var(--color-navy);
     color: #fff;
@@ -270,7 +386,8 @@ const heroImage = tents[0]?.data.images[0] ?? '/images/tents/sotor-4x4/01.jpg';
 
   @media (max-width: 860px) {
     .services-grid,
-    .process-grid {
+    .process-grid,
+    .area-grid {
       grid-template-columns: 1fr;
     }
     .hero__inner {

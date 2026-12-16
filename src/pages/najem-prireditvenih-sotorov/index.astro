@@ -1,19 +1,35 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import OccasionContent from '../../components/OccasionContent.astro';
+import { faqSchema } from '../../lib/faq';
+
+const faq = [
+      {
+        "q": "Koliko stane najem šotora?",
+        "a": "Najem šotora stane od 90 € na dan (šotor 4 × 4 m) do 160 € na dan (šotor 8 × 4 m). Najem za vikend stane od 130 € do 200 €. Celoten cenik najema šotorov najdete na strani Cenik."
+      },
+      {
+        "q": "Ali je dostava šotora vključena v ceno?",
+        "a": "Dostava je brezplačna do 15 km od Zbilj pri Medvodah, za bolj oddaljene lokacije pa se o ceni dostave dogovorimo. V ceno najema so vključeni dostava, montaža, demontaža in odvoz šotora ter ureditev elektrike in ambientalne razsvetljave."
+      },
+      {
+        "q": "Ali lahko najamem več šotorov hkrati?",
+        "a": "Da, za prireditve lahko najamete več šotorov različnih velikosti. Pokličite nas in preverimo razpoložljivost za vaš termin."
+      }
+    ];
 ---
 
 <Layout
   title="Najem prireditvenih šotorov"
-  description="Najem prireditvenih šotorov za dogodke, praznovanja in druženja. Dostava, montaža in demontaža v Ljubljani, Medvodah in okolici."
+  description="Najem prireditvenega šotora za veselico, društveno, občinsko, kulturno ali športno prireditev. Dostava, montaža in demontaža — Ljubljana, Gorenjska."
+  schema={faqSchema(faq)}
 >
   <section class="section page-hero">
     <div class="container">
-      <span class="eyebrow">Najem šotorov</span>
-      <h1 class="section-title">Najem prireditvenih šotorov za dogodke</h1>
+      <span class="eyebrow">Prireditve in veselice</span>
+      <h1 class="section-title">Najem prireditvenih šotorov</h1>
       <p class="section-lead">
-        Za organizacijo dogodka na prostem je pomembno zagotoviti primeren prostor za obiskovalce in goste —
-        pomagamo vam izbrati ustrezno velikost šotora glede na prostor in potrebe dogodka.
+        Za prireditev na prostem je pomembno zagotoviti pokrit prostor za obiskovalce, nastopajoče in organizatorje. Pomagamo vam izbrati ustrezno velikost šotora glede na prostor in potrebe prireditve.
       </p>
     </div>
   </section>
@@ -23,10 +39,25 @@ import OccasionContent from '../../components/OccasionContent.astro';
     image="/images/tents/sotor-8x4/02.jpg"
     imageAlt="Postavljen prireditveni šotor za dogodek na prostem"
     paragraphs={[
-      'Pri Podsotorom ponujamo najem šotorov za različne vrste dogodkov, zasebnih praznovanj in prireditev, od manjših druženj do večjih prireditev.',
-      'Naše storitve vključujejo dogovor, dostavo, postavitev in demontažo šotora, po potrebi pa poskrbimo tudi za razsvetljavo in ogrevanje prostora.',
-      'Za več informacij in ponudbo nas kontaktirajte.',
+      "Pri Podsotorom ponujamo najem prireditvenih šotorov za društvene, občinske, kulturne in športne prireditve ter veselice.",
+      "Šotor je primeren kot pokrit prostor za točilni pult, pogostitev, oder, prijavno mesto ali stojnico. Za večji pokrit prostor lahko najamete več šotorov hkrati.",
+      "Naše storitve vključujejo dostavo, postavitev in demontažo šotora ter ureditev elektrike in razsvetljave. Za več informacij in ponudbo nas kontaktirajte."
     ]}
+    sections={[
+      {
+        "title": "Šotor za veselico in društveno prireditev",
+        "text": [
+          "Za gasilsko veselico, vaški praznik ali društveno prireditev vam šotor pripeljemo in postavimo, po prireditvi pa podremo in odpeljemo."
+        ]
+      },
+      {
+        "title": "Šotor za športni dogodek in kulturno prireditev",
+        "text": [
+          "Na športnih dogodkih šotor služi kot prijavno mesto, prostor za ekipe ali okrepčevalnica, na kulturnih prireditvah pa kot zaščita za oder ali tehniko."
+        ]
+      }
+    ]}
+    faq={faq}
   />
 </Layout>
 

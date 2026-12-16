@@ -3,15 +3,19 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getEntry } from 'astro:content';
 import '../styles/global.css';
+import { osrednjaSlovenija, gorenjska } from '../lib/areas';
 
 interface Props {
   title: string;
   description?: string;
+  /** Dodatni strukturirani podatki (npr. FAQPage) za to stran. */
+  schema?: Record<string, unknown>;
 }
 
 const {
   title,
-  description = 'Najem zložljivih šotorov z dostavo in montažo za poroke, rojstnodnevne zabave, piknike in poslovne dogodke.',
+  schema,
+  description = 'Najem šotorov z dostavo in montažo za poroke, rojstne dneve, zabave, piknike in poslovne dogodke. Ljubljana, Medvode in Gorenjska.',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -24,7 +28,9 @@ const toIntlPhone = (phone: string) => `+386 ${phone.replace(/^0/, '')}`;
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
-  name: 'Podsotorom',
+  name: 'Podsotorom – najem šotorov',
+  description: 'Najem šotorov z dostavo, montažo in demontažo za poroke, rojstne dneve, zabave, piknike, poslovne dogodke in prireditve.',
+  priceRange: '90 € – 200 €',
   image: 'https://podsotorom.si/images/brand/logo.png',
   url: 'https://podsotorom.si',
   telephone: toIntlPhone(site.contact.aljaz_phone),
@@ -35,8 +41,9 @@ const localBusinessSchema = {
     addressCountry: 'SI',
   },
   areaServed: [
-    { '@type': 'City', name: 'Medvode' },
-    { '@type': 'City', name: 'Ljubljana' },
+    { '@type': 'AdministrativeArea', name: 'Osrednjeslovenska regija' },
+    { '@type': 'AdministrativeArea', name: 'Gorenjska' },
+    ...[...osrednjaSlovenija, ...gorenjska].map((name) => ({ '@type': 'City', name })),
   ],
   sameAs: [site.contact.instagram_url],
 };
@@ -58,8 +65,12 @@ const localBusinessSchema = {
     <meta property="og:title" content={`${title} | Podsotorom`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content="sl_SI" />
+    <meta property="og:site_name" content="Podsotorom" />
+    <meta property="og:image" content="https://podsotorom.si/images/tents/sotor-8x4/01.jpg" />
 
     <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import OccasionContent from '../../components/OccasionContent.astro';
+import { faqSchema } from '../../lib/faq';
+
+const faq = [
+      {
+        "q": "Koliko stane najem šotora?",
+        "a": "Najem šotora stane od 90 € na dan (šotor 4 × 4 m) do 160 € na dan (šotor 8 × 4 m). Najem za vikend stane od 130 € do 200 €. Celoten cenik najema šotorov najdete na strani Cenik."
+      },
+      {
+        "q": "Ali je dostava šotora vključena v ceno?",
+        "a": "Dostava je brezplačna do 15 km od Zbilj pri Medvodah, za bolj oddaljene lokacije pa se o ceni dostave dogovorimo. V ceno najema so vključeni dostava, montaža, demontaža in odvoz šotora ter ureditev elektrike in ambientalne razsvetljave."
+      },
+      {
+        "q": "Ali lahko šotor ogrejemo?",
+        "a": "Da, za hladnejše dni nudimo najem plinskega grelnika (20 € na dan in poraba plina)."
+      }
+    ];
+---
+
+<Layout
+  title="Šotor za krst, obhajilo, birmo in družinsko srečanje"
+  description="Najem šotora za krst, obhajilo, birmo, obletnico ali družinsko srečanje. Dostava, postavitev in demontaža — Ljubljana, Medvode, Gorenjska."
+  schema={faqSchema(faq)}
+>
+  <section class="section page-hero">
+    <div class="container">
+      <span class="eyebrow">Družinska praznovanja</span>
+      <h1 class="section-title">Najem šotora za družinska praznovanja</h1>
+      <p class="section-lead">
+        Krst, prvo obhajilo, birma, obletnica ali veliko družinsko srečanje — ko se zbere vsa družina, je šotor na domačem dvorišču najlažji način, da je prostora za vse.
+      </p>
+    </div>
+  </section>
+
+  <OccasionContent
+    slug="najem-sotorov-za-druzinska-praznovanja"
+    image="/images/tents/sotor-4x4/02.jpg"
+    imageAlt="Šotor za družinsko praznovanje na dvorišču"
+    paragraphs={[
+      "Pri Podsotorom ponujamo najem šotorov za družinska praznovanja z dostavo, postavitvijo in demontažo. Vi poskrbite za družbo, za prostor poskrbimo mi.",
+      "Velikost šotora prilagodimo številu gostov in prostoru na vaši lokaciji.",
+      "Pokličite nas ali pišite in preverite, ali je šotor za vaš termin prost."
+    ]}
+    sections={[
+      {
+        "title": "Šotor za krst, obhajilo in birmo",
+        "text": [
+          "Praznovanja ob krstu, prvem obhajilu in birmi so pogosto spomladi, ko je vreme nepredvidljivo. Šotor goste zaščiti pred dežjem, plinski grelnik pa poskrbi za toploto."
+        ]
+      },
+      {
+        "title": "Šotor za obletnico in družinsko srečanje",
+        "text": [
+          "Za poročno obletnico ali družinsko srečanje vam šotor postavimo na vrtu, dvorišču ali travniku — z mizami, klopmi in razsvetljavo, ki jih uredite po svoje."
+        ]
+      }
+    ]}
+    faq={faq}
+  />
+</Layout>
+
+<style>
+  .page-hero {
+    padding-bottom: 0;
+  }
+</style>

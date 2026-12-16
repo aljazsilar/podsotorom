@@ -1,19 +1,35 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import OccasionContent from '../../components/OccasionContent.astro';
+import { faqSchema } from '../../lib/faq';
+
+const faq = [
+      {
+        "q": "Koliko stane najem šotora?",
+        "a": "Najem šotora stane od 90 € na dan (šotor 4 × 4 m) do 160 € na dan (šotor 8 × 4 m). Najem za vikend stane od 130 € do 200 €. Celoten cenik najema šotorov najdete na strani Cenik."
+      },
+      {
+        "q": "Kateri šotor je primeren za rojstnodnevno zabavo?",
+        "a": "Za manjšo zabavo zadostuje šotor 4 × 4 m (približno 20 oseb), za večjo pa šotor 6 × 3 m ali 8 × 4 m (do približno 32 oseb)."
+      },
+      {
+        "q": "Ali je dostava šotora vključena v ceno?",
+        "a": "Dostava je brezplačna do 15 km od Zbilj pri Medvodah, za bolj oddaljene lokacije pa se o ceni dostave dogovorimo. V ceno najema so vključeni dostava, montaža, demontaža in odvoz šotora ter ureditev elektrike in ambientalne razsvetljave."
+      }
+    ];
 ---
 
 <Layout
   title="Najem šotora za rojstni dan"
-  description="Organizirate rojstnodnevno zabavo? Najemite šotor za praznovanje na prostem. Dostava, postavitev in demontaža v Ljubljani, Medvodah in okolici."
+  description="Najem šotora za rojstni dan in rojstnodnevno zabavo na vrtu. Dostava, postavitev in demontaža — Ljubljana, Medvode, Gorenjska. Že od 90 €/dan."
+  schema={faqSchema(faq)}
 >
   <section class="section page-hero">
     <div class="container">
-      <span class="eyebrow">Najem šotorov</span>
-      <h1 class="section-title">Najem šotorov za rojstnodnevne zabave</h1>
+      <span class="eyebrow">Rojstnodnevne zabave</span>
+      <h1 class="section-title">Najem šotora za rojstni dan</h1>
       <p class="section-lead">
-        Načrtujete rojstnodnevno zabavo na domačem vrtu, dvorišču ali drugi lokaciji na prostem? S šotorom lahko
-        ustvarite prijeten prostor za druženje, pogostitev in zabavo gostov.
+        Načrtujete rojstnodnevno zabavo na domačem vrtu, dvorišču ali drugi lokaciji na prostem? S šotorom za rojstnodnevno zabavo ustvarite prijeten prostor za druženje, pogostitev in zabavo gostov.
       </p>
     </div>
   </section>
@@ -23,10 +39,25 @@ import OccasionContent from '../../components/OccasionContent.astro';
     image="/images/tents/sotor-6x3/01.jpg"
     imageAlt="Postavljen šotor za rojstnodnevno zabavo na vrtu"
     paragraphs={[
-      'Pri Podsotorom ponujamo najem šotorov različnih velikosti za manjše in večje rojstnodnevne zabave, prilagojene vašemu prostoru in številu gostov.',
-      'Poskrbimo za dostavo, postavitev in demontažo šotora, tako da se lahko vi posvetite organizaciji praznovanja.',
-      'Za ponudbo nam sporočite datum praznovanja in lokacijo dogodka.',
+      "Pri Podsotorom ponujamo najem šotorov različnih velikosti za otroške rojstne dneve, okrogle obletnice in abrahame, prilagojene vašemu prostoru in številu gostov.",
+      "Poskrbimo za dostavo, postavitev in demontažo šotora, tako da se lahko vi posvetite organizaciji praznovanja.",
+      "Za ponudbo nam sporočite datum praznovanja in lokacijo dogodka."
     ]}
+    sections={[
+      {
+        "title": "Šotor za abraham in okrogle obletnice",
+        "text": [
+          "Najem šotora za abraham, 30., 40. ali 60. rojstni dan je odlična rešitev, ko pričakujete več gostov, kot jih sprejme vaš dom. Šotor postavimo na vrtu, dvorišču ali travniku."
+        ]
+      },
+      {
+        "title": "Brez skrbi zaradi vremena",
+        "text": [
+          "Šotor goste ščiti pred dežjem in soncem, zato zabava poteka po načrtu ne glede na vreme. Za hladnejše dni dodamo plinski grelnik."
+        ]
+      }
+    ]}
+    faq={faq}
   />
 </Layout>
 

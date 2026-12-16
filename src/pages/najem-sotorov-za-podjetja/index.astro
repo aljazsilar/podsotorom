@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import OccasionContent from '../../components/OccasionContent.astro';
+import { faqSchema } from '../../lib/faq';
+
+const faq = [
+      {
+        "q": "Koliko stane najem šotora?",
+        "a": "Najem šotora stane od 90 € na dan (šotor 4 × 4 m) do 160 € na dan (šotor 8 × 4 m). Najem za vikend stane od 130 € do 200 €. Celoten cenik najema šotorov najdete na strani Cenik."
+      },
+      {
+        "q": "Ali je dostava šotora vključena v ceno?",
+        "a": "Dostava je brezplačna do 15 km od Zbilj pri Medvodah, za bolj oddaljene lokacije pa se o ceni dostave dogovorimo. V ceno najema so vključeni dostava, montaža, demontaža in odvoz šotora ter ureditev elektrike in ambientalne razsvetljave."
+      }
+    ];
+---
+
+<Layout
+  title="Najem šotora za podjetja in poslovne dogodke"
+  description="Najem šotora za poslovni dogodek, team building, poslovni piknik ali otvoritev podjetja. Dostava, montaža in demontaža — Ljubljana in Gorenjska."
+  schema={faqSchema(faq)}
+>
+  <section class="section page-hero">
+    <div class="container">
+      <span class="eyebrow">Poslovni dogodki</span>
+      <h1 class="section-title">Najem šotora za podjetja in poslovne dogodke</h1>
+      <p class="section-lead">
+        Organizirate poslovni dogodek, team building, poslovni piknik ali otvoritev podjetja? Šotor vam zagotovi urejen, pokrit prostor za zaposlene, stranke in partnerje.
+      </p>
+    </div>
+  </section>
+
+  <OccasionContent
+    slug="najem-sotorov-za-podjetja"
+    image="/images/tents/sotor-8x4/03.jpg"
+    imageAlt="Šotor za poslovni dogodek podjetja"
+    paragraphs={[
+      "Pri Podsotorom ponujamo najem šotorov za podjetja z dostavo, montažo in demontažo. Za vse poskrbimo mi, vi se posvetite gostom.",
+      "Šotor lahko služi kot prostor za pogostitev, sprejemno mesto, predstavitveni prostor ali pokrit prostor za druženje ob poslovni zabavi.",
+      "Za podjetja pripravimo ponudbo po meri."
+    ]}
+    sections={[
+      {
+        "title": "Šotor za team building in poslovni piknik",
+        "text": [
+          "Za team building ali poslovni piknik postavimo šotor na lokaciji, ki jo izberete — na travniku, ob podjetju ali na izletniški točki."
+        ]
+      },
+      {
+        "title": "Šotor za otvoritev podjetja in sejem",
+        "text": [
+          "Ob otvoritvi podjetja, trgovine ali na sejmu šotor služi kot pokrit prostor za obiskovalce, predstavitev izdelkov in pogostitev."
+        ]
+      }
+    ]}
+    faq={faq}
+  />
+</Layout>
+
+<style>
+  .page-hero {
+    padding-bottom: 0;
+  }
+</style>

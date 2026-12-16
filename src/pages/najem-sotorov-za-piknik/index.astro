@@ -1,19 +1,31 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import OccasionContent from '../../components/OccasionContent.astro';
+import { faqSchema } from '../../lib/faq';
+
+const faq = [
+      {
+        "q": "Koliko stane najem šotora?",
+        "a": "Najem šotora stane od 90 € na dan (šotor 4 × 4 m) do 160 € na dan (šotor 8 × 4 m). Najem za vikend stane od 130 € do 200 €. Celoten cenik najema šotorov najdete na strani Cenik."
+      },
+      {
+        "q": "Ali je dostava šotora vključena v ceno?",
+        "a": "Dostava je brezplačna do 15 km od Zbilj pri Medvodah, za bolj oddaljene lokacije pa se o ceni dostave dogovorimo. V ceno najema so vključeni dostava, montaža, demontaža in odvoz šotora ter ureditev elektrike in ambientalne razsvetljave."
+      }
+    ];
 ---
 
 <Layout
   title="Najem šotora za piknik"
-  description="Najem šotorov za piknike, družinska srečanja in zabave na prostem. Dostava in postavitev v Ljubljani, Medvodah in okolici."
+  description="Najem šotora za piknik, vrtno zabavo ali poslovni piknik. Dostava in postavitev v Ljubljani, Medvodah in na Gorenjskem. Že od 90 € na dan."
+  schema={faqSchema(faq)}
 >
   <section class="section page-hero">
     <div class="container">
-      <span class="eyebrow">Najem šotorov</span>
-      <h1 class="section-title">Najem šotorov za piknike in družinska srečanja</h1>
+      <span class="eyebrow">Pikniki in druženja</span>
+      <h1 class="section-title">Najem šotora za piknik</h1>
       <p class="section-lead">
-        Načrtujete piknik, družinsko srečanje ali druženje s prijatelji? S šotorom lahko ustvarite prijeten prostor
-        za goste in poskrbite za boljšo organizacijo dogodka.
+        Načrtujete piknik, druženje s prijatelji ali poslovni piknik? S šotorom za piknik ustvarite prijeten prostor za goste in poskrbite, da vreme ne pokvari načrtov.
       </p>
     </div>
   </section>
@@ -23,10 +35,25 @@ import OccasionContent from '../../components/OccasionContent.astro';
     image="/images/tents/sotor-4x4/01.jpg"
     imageAlt="Postavljen manjši šotor za piknik na travniku"
     paragraphs={[
-      'Pri Podsotorom ponujamo najem šotorov za piknike in različna praznovanja na prostem, izberete pa lahko tudi ustrezno velikost glede na svoje potrebe.',
-      'Poskrbimo za dostavo, postavitev in demontažo, po želji pa dodamo tudi plinski grelnik za hladnejše večere.',
-      'Pošljite nam povpraševanje in preverite razpoložljivost šotora za vaš termin.',
+      "Pri Podsotorom ponujamo najem šotorov za piknike in druga praznovanja na prostem. Izberete lahko velikost šotora glede na število gostov.",
+      "Poskrbimo za dostavo, postavitev in demontažo, po želji pa dodamo tudi plinski grelnik za hladnejše večere.",
+      "Pošljite nam povpraševanje in preverite razpoložljivost šotora za vaš termin."
     ]}
+    sections={[
+      {
+        "title": "Zaščita pred soncem in dežjem",
+        "text": [
+          "Šotor za piknik daje senco v vročih poletnih dneh in suh prostor, če se vreme poslabša."
+        ]
+      },
+      {
+        "title": "Najem šotora z dostavo in montažo",
+        "text": [
+          "Šotorov vam ni treba prevzemati ali postavljati — pripeljemo ga na lokacijo, postavimo in po pikniku odpeljemo."
+        ]
+      }
+    ]}
+    faq={faq}
   />
 </Layout>
 

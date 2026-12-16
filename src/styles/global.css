@@ -212,3 +212,31 @@ ol {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Pogosta vprašanja (FAQ) */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  max-width: 820px;
+}
+
+.faq-item {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+
+.faq-item summary {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--color-navy);
+}
+
+.faq-item p {
+  margin: 10px 0 0;
+  color: var(--color-text-light);
+}

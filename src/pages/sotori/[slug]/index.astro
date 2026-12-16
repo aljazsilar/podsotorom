@@ -19,7 +19,7 @@ const settingsEntry = await getEntry('settings', 'site');
 const site = settingsEntry!.data;
 ---
 
-<Layout title={name} description={`${name} (${dimensions}) — najem z dostavo in montažo. ${description}`}>
+<Layout title={`Najem šotora ${dimensions}`} description={`Najem šotora ${dimensions} (${size_label} šotor) z dostavo in montažo, od ${price_day} € na dan. ${description}`}>
   <section class="section page-hero">
     <div class="container">
       <a href="/ponudba/" class="back-link">← Nazaj na ponudbo</a>

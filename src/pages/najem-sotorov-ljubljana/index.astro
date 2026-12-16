@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import OccasionContent from '../../components/OccasionContent.astro';
+import { faqSchema } from '../../lib/faq';
+import { osrednjaSlovenija } from '../../lib/areas';
+
+const faq = [
+  {
+    q: 'Ali dostavljate šotore v moj kraj?',
+    a: 'Šotore dostavljamo po Ljubljani in Osrednji Sloveniji, med drugim v Medvode, Vodice, Domžale, Kamnik, Vrhniko, Logatec, Grosuplje, Ivančno Gorico in Litijo. Dostava je brezplačna do 15 km, za bolj oddaljene kraje se dogovorimo.',
+  },
+  {
+    q: 'Koliko stane najem šotora?',
+    a: 'Najem šotora stane od 90 € na dan (šotor 4 × 4 m) do 160 € na dan (šotor 8 × 4 m), za vikend pa od 130 € do 200 €. Dostava je brezplačna do 15 km, za bolj oddaljene kraje se dogovorimo.',
+  },
+];
+---
+
+<Layout title="Najem šotora Ljubljana in Osrednja Slovenija" description="Najem šotorov v Ljubljani, Medvodah, Domžalah, Kamniku, Vrhniki in okolici. Dostava, montaža in demontaža. Brezplačna dostava do 15 km." schema={faqSchema(faq)}>
+  <section class="section page-hero">
+    <div class="container">
+      <span class="eyebrow">Območje dostave</span>
+      <h1 class="section-title">Najem šotorov Ljubljana in Osrednja Slovenija</h1>
+      <p class="section-lead">Šotore dostavljamo iz Zbilj pri Medvodah po Ljubljani in vsej Osrednji Sloveniji — šotor pripeljemo, postavimo in po dogodku odpeljemo.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Kraji, kamor dostavljamo šotore</h2>
+      <ul class="town-list">
+        {osrednjaSlovenija.map((town) => <li>Najem šotora {town}</li>)}
+      </ul>
+      <p class="town-note">Vašega kraja ni na seznamu? Pokličite nas — dostavo se lahko dogovorimo tudi drugam po Sloveniji.</p>
+    </div>
+  </section>
+
+  <OccasionContent
+    slug="najem-sotorov-ljubljana"
+    image="/images/tents/sotor-8x4/04.jpg"
+    imageAlt="Najem šotora v Ljubljani — postavljen šotor"
+    paragraphs={[
+      'Iščete šotor za najem v Ljubljani ali okolici? Pri Podsotorom ponujamo najem šotorov z dostavo in montažo v Ljubljani, Medvodah in drugih krajih Osrednje Slovenije.',
+      'Najem šotora vključuje dostavo na lokacijo, montažo, namestitev stranskih sten in oken, ureditev elektrike in razsvetljave ter demontažo in odvoz po dogodku — najem šotora na ključ, brez skrbi.',
+      'Na voljo so šotori 4 × 4 m, 6 × 3 m in 8 × 4 m za poroke, rojstne dneve, zabave, piknike, družinska praznovanja, poslovne dogodke in prireditve.',
+    ]}
+    faq={faq}
+  />
+</Layout>
+
+<style>
+  .page-hero {
+    padding-bottom: 0;
+  }
+
+  .town-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px 24px;
+    margin-top: 16px;
+    color: var(--color-text-light);
+  }
+
+  .town-note {
+    margin-top: 20px;
+    color: var(--color-text-light);
+  }
+</style>

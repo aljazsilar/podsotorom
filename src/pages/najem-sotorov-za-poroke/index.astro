@@ -1,19 +1,35 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import OccasionContent from '../../components/OccasionContent.astro';
+import { faqSchema } from '../../lib/faq';
+
+const faq = [
+      {
+        "q": "Kako zgodaj moram rezervirati šotor za poroko?",
+        "a": "Poročni termini v sezoni hitro zasedejo, zato priporočamo, da šotor za poroko rezervirate čim prej, ko poznate datum in lokacijo."
+      },
+      {
+        "q": "Koliko stane najem šotora?",
+        "a": "Najem šotora stane od 90 € na dan (šotor 4 × 4 m) do 160 € na dan (šotor 8 × 4 m). Najem za vikend stane od 130 € do 200 €. Celoten cenik najema šotorov najdete na strani Cenik."
+      },
+      {
+        "q": "Ali je dostava šotora vključena v ceno?",
+        "a": "Dostava je brezplačna do 15 km od Zbilj pri Medvodah, za bolj oddaljene lokacije pa se o ceni dostave dogovorimo. V ceno najema so vključeni dostava, montaža, demontaža in odvoz šotora ter ureditev elektrike in ambientalne razsvetljave."
+      }
+    ];
 ---
 
 <Layout
   title="Najem šotora za poroko"
-  description="Iščete šotor za poroko? Pri Podsotorom ponujamo najem šotorov z dostavo, postavitvijo in demontažo na območju Ljubljane, Medvod in okolice."
+  description="Najem poročnega šotora z dostavo, postavitvijo in demontažo. Šotor za poroko na vrtu ali dvorišču — Ljubljana, Medvode, Gorenjska. Preverite cene!"
+  schema={faqSchema(faq)}
 >
   <section class="section page-hero">
     <div class="container">
-      <span class="eyebrow">Najem šotorov</span>
-      <h1 class="section-title">Najem šotorov za poroke</h1>
+      <span class="eyebrow">Poročni šotori</span>
+      <h1 class="section-title">Najem šotora za poroko</h1>
       <p class="section-lead">
-        Organizirate poroko na prostem in potrebujete primeren prostor za svoje goste? Najem poročnega šotora je
-        odlična rešitev za praznovanje na vrtu, domačem dvorišču ali drugi lokaciji na prostem.
+        Organizirate poroko na prostem in potrebujete primeren prostor za svoje goste? Najem poročnega šotora je odlična rešitev za poročno slavje na vrtu, domačem dvorišču ali drugi lokaciji na prostem.
       </p>
     </div>
   </section>
@@ -23,10 +39,25 @@ import OccasionContent from '../../components/OccasionContent.astro';
     image="/images/tents/sotor-8x4/01.jpg"
     imageAlt="Postavljen velik šotor za poroko na prostem"
     paragraphs={[
-      'Pri Podsotorom ponujamo najem šotorov za različne priložnosti, tudi za poroke. Poskrbimo za dostavo, postavitev in demontažo, da lahko brez skrbi uživate v svojem posebnem dnevu.',
-      'Na voljo so različne velikosti šotorov, ki jih prilagodimo številu gostov in prostoru, kjer bo potekala poroka — od manjših družinskih praznovanj do večjih porok z vrsto gostov.',
-      'Kontaktirajte nas in skupaj bomo poiskali primerno rešitev za vašo poroko.',
+      "Pri Podsotorom ponujamo najem šotorov za poroke z dostavo, postavitvijo in demontažo, da lahko brez skrbi uživate v svojem posebnem dnevu. Poroka pod šotorom je prijetna in hkrati varna izbira, saj šotor goste ščiti pred dežjem in soncem.",
+      "Na voljo so šotori različnih velikosti, ki jih prilagodimo številu gostov in prostoru, kjer bo potekalo poročno slavje — od manjših družinskih porok do praznovanj z več gosti.",
+      "Kontaktirajte nas in skupaj bomo poiskali primeren šotor za vašo poroko."
     ]}
+    sections={[
+      {
+        "title": "Šotor za poročno slavje na ključ",
+        "text": [
+          "Šotor za poroko pripeljemo na vašo lokacijo, ga postavimo, namestimo stranske stene in okna ter uredimo elektriko in ambientalno razsvetljavo. Po koncu praznovanja šotor podremo in odpeljemo."
+        ]
+      },
+      {
+        "title": "Kateri šotor izbrati za poroko?",
+        "text": [
+          "Za manjšo poroko je primeren šotor 6 × 3 m, za več gostov pa šotor 8 × 4 m, v katerega lahko postavite mize, klopi, oder ali plesišče. Za hladnejše večere dodamo plinski grelnik."
+        ]
+      }
+    ]}
+    faq={faq}
   />
 </Layout>
 

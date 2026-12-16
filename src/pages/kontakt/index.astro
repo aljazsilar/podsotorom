@@ -9,7 +9,7 @@ const settingsEntry = await getEntry('settings', 'site');
 const site = settingsEntry!.data;
 ---
 
-<Layout title="Kontakt" description={`Pokličite ali pišite za najem šotora — ${site.contact.aljaz_name} in ${site.contact.tina_name}.`}>
+<Layout title="Kontakt in rezervacija šotora" description={`Povpraševanje za najem šotora in rezervacija termina — pokličite ${site.contact.aljaz_name} ali ${site.contact.tina_name} ali pišite na ${site.contact.email}.`}>
   <section class="section page-hero">
     <div class="container">
       <span class="eyebrow">Kontakt</span>

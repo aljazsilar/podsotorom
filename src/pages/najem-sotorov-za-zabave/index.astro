@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import OccasionContent from '../../components/OccasionContent.astro';
+import { faqSchema } from '../../lib/faq';
+
+const faq = [
+      {
+        "q": "Koliko stane najem šotora?",
+        "a": "Najem šotora stane od 90 € na dan (šotor 4 × 4 m) do 160 € na dan (šotor 8 × 4 m). Najem za vikend stane od 130 € do 200 €. Celoten cenik najema šotorov najdete na strani Cenik."
+      },
+      {
+        "q": "Ali lahko šotor najamem za več dni?",
+        "a": "Da. Šotor lahko najamete za en dan, za vikend ali za več dni — za daljši najem vam pripravimo ponudbo."
+      },
+      {
+        "q": "Ali je dostava šotora vključena v ceno?",
+        "a": "Dostava je brezplačna do 15 km od Zbilj pri Medvodah, za bolj oddaljene lokacije pa se o ceni dostave dogovorimo. V ceno najema so vključeni dostava, montaža, demontaža in odvoz šotora ter ureditev elektrike in ambientalne razsvetljave."
+      }
+    ];
+---
+
+<Layout
+  title="Najem šotora za zabavo"
+  description="Najem šotora za zabavo na vrtu, poletno zabavo, dekliščino ali fantovščino. Dostava, montaža in demontaža — Ljubljana, Medvode, Gorenjska."
+  schema={faqSchema(faq)}
+>
+  <section class="section page-hero">
+    <div class="container">
+      <span class="eyebrow">Zabave na prostem</span>
+      <h1 class="section-title">Najem šotora za zabavo</h1>
+      <p class="section-lead">
+        Pripravljate vrtno zabavo, poletno zabavo, dekliščino ali fantovščino? Šotor za zabavo na vrtu vam da pokrit prostor za goste, hrano in glasbo — ne glede na vreme.
+      </p>
+    </div>
+  </section>
+
+  <OccasionContent
+    slug="najem-sotorov-za-zabave"
+    image="/images/tents/sotor-6x3/02.jpg"
+    imageAlt="Šotor za zabavo na vrtu"
+    paragraphs={[
+      "Pri Podsotorom ponujamo najem šotorov za zasebne dogodke in zabave na prostem. Šotor pripeljemo, postavimo in po zabavi tudi pospravimo.",
+      "Šotor je odlična zaščita pred dežjem in soncem, zato je primeren za poletne zabave in za druženja v hladnejših mesecih, ko mu dodamo plinski grelnik.",
+      "Pošljite nam povpraševanje z datumom in lokacijo zabave."
+    ]}
+    sections={[
+      {
+        "title": "Šotor za dekliščino ali fantovščino",
+        "text": [
+          "Za dekliščino ali fantovščino na domačem vrtu ali vikendu vam pripravimo pokrit prostor za druženje, z urejeno elektriko in ambientalno razsvetljavo."
+        ]
+      },
+      {
+        "title": "Šotor za vrtno in poletno zabavo",
+        "text": [
+          "Šotor za vrtno zabavo postavimo na trato, dvorišče ali teraso. Izberete lahko najem šotora za en dan, za vikend ali za več dni."
+        ]
+      }
+    ]}
+    faq={faq}
+  />
+</Layout>
+
+<style>
+  .page-hero {
+    padding-bottom: 0;
+  }
+</style>
